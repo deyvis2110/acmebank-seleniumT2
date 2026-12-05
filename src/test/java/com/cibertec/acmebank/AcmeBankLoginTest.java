@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.nio.file.Path;
 import java.time.Duration;
@@ -35,5 +37,20 @@ class AcmeBankLoginTest {
     @Test
     void shouldOpenLocalLoginPage() {
         assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+
+    @Test
+    void shouldLoginSuccessfullyWithValidCredentials() {
+        WebElement username = driver.findElement(By.id("username"));
+        WebElement password = driver.findElement(By.id("password"));
+        WebElement loginButton = driver.findElement(By.id("loginBtn"));
+
+        username.sendKeys("admin");
+        password.sendKeys("12345");
+        loginButton.click();
+
+        WebElement message = driver.findElement(By.id("mensaje"));
+
+        assertEquals("Bienvenido, admin", message.getText());
     }
 }
