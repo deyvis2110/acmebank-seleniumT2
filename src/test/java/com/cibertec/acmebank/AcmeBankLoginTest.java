@@ -2,6 +2,8 @@ package com.cibertec.acmebank;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.By;
@@ -32,6 +34,11 @@ class AcmeBankLoginTest {
         ).toAbsolutePath().toUri().toString();
 
         driver.get(loginPage);
+    }
+
+    @AfterEach
+    void tearDown(){
+        driver.quit();
     }
 
     @Test
