@@ -53,4 +53,19 @@ class AcmeBankLoginTest {
 
         assertEquals("Bienvenido, admin", message.getText());
     }
+
+    @Test
+    void shouldShowErrorWithInvalidCredentials() {
+        WebElement username = driver.findElement(By.id("username"));
+        WebElement password = driver.findElement(By.id("password"));
+        WebElement loginButton = driver.findElement(By.id("loginBtn"));
+
+        username.sendKeys("usuarioIncorrecto");
+        password.sendKeys("claveIncorrecta");
+        loginButton.click();
+
+        WebElement message = driver.findElement(By.id("mensaje"));
+
+        assertEquals("Credenciales inválidas", message.getText());
+    }
 }
